@@ -1,0 +1,31 @@
+{
+    "name": "BX PDF Catalog",
+    "archiveName": "bx-codemaster/bx-pdf-catalog",
+    "category": "productivity",
+    "developer": "Axel Benkert",
+    "developerWebsite": "https://www.bx-coding.de",
+    "website": "https://www.der-eisenhans.de",
+    "srcDir": "src",
+    "version": "auto",
+    "shortDescription": "Admin-Modul für modified eCommerce zur zentralen Verwaltung von PDF-Katalogen.",
+    "description": "Das Modul erlaubt das Erstellen, Bearbeiten und Verwalten von PDF-Katalogen. Es bietet Funktionen zur Integration von Produktinformationen, Bildern und Layout-Anpassungen.",
+    "price": "free", 
+    "date": "2026-04-25 00:00:00",
+    "php": {
+      "version": "^7.4 || ^8.0"
+    },
+    "modifiedCompatibility": [
+      "3.0.1",
+      "3.0.2",
+      "3.1.0",
+      "3.1.1",
+      "3.1.2",
+      "3.1.3",
+      "3.1.4",
+      "3.1.5",
+      "3.1.6",
+      "3.2.0",
+      "3.2.1",
+      "3.3.0"
+    ]
+}

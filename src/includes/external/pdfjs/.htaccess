@@ -1,0 +1,39 @@
+# PDF.js Viewer - Vollständiger Zugriff auf alle Dateien
+# Überschreibt die FilesMatch-Einschränkungen vom übergeordneten includes-Ordner
+
+<IfModule mod_authz_core.c>
+  # Apache 2.4 - Erlaube Zugriff auf ALLE Dateien
+  Require all granted
+</IfModule>
+
+<IfModule !mod_authz_core.c>
+  # Apache 2.2
+  Order Allow,Deny
+  Allow from all
+</IfModule>
+
+# Explizit: Keine FilesMatch-Blockierung in diesem Verzeichnis
+<FilesMatch ".*">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order Allow,Deny
+    Allow from all
+  </IfModule>
+</FilesMatch>
+
+# CORS-Header für PDF.js Viewer
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, OPTIONS"
+  Header set Access-Control-Allow-Headers "Range"
+</IfModule>
+
+# MIME-Types für JavaScript-Module und andere PDF.js-Dateien
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType application/json .json .map
+  AddType font/woff .woff
+  AddType font/woff2 .woff2
+</IfModule>

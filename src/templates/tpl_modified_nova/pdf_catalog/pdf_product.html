@@ -1,0 +1,184 @@
+{config_load file="$language/pdf_catalog_$language.conf" section="product_info"}
+
+<table cellspacing="0" cellpadding="2" border="0" style="width: {$FINAL_TABLE_WIDTH}mm;">
+  <tr>
+    <td><strong>{$CATEGORY_NAME}</strong></td>
+    <td style="text-align: right;"><strong><small>{$categories_name}</small></strong></td>
+  </tr>
+  <tr>
+    <td style="width: {$LEFT_COLUMN_WIDTH}mm; padding: 2.5mm; vertical-align: top;">
+      {if $PRODUCTS_IMAGE}
+        {* URL des Hauptbildes. Muss absolut oder relativ zum Shop-Root sein. *}
+        <img src="{$PRODUCTS_INFO_IMAGE_PATH}{$PRODUCTS_IMAGE|basename}" alt="{$PRODUCTS_NAME}" style="width: 60mm; height: auto;" />
+      {/if}
+    </td>
+    <td style="width: {$RIGHT_COLUMN_WIDTH}mm;"><table cellspacing="0" cellpadding="2" border="0">
+        <tr>
+          <td style="margin: 0 0 0 0; padding: 0 0 0 0; text-align: left; vertical-align: top; color: #555; line-height: 1.0;">
+            <small>{#manufacturer#} {if $MANUFACTURERS_NAME}<strong>{$MANUFACTURERS_NAME}</strong>{/if}</small>
+          </td>
+          <td style="margin: 0 0 0 0; padding: 0 0 0 0; text-align: right; vertical-align: top; color: #555; line-height: 1.0;"> 
+            <small>
+              {if $PRODUCTS_MODEL}<strong>{#model#}</strong> <span>{$PRODUCTS_MODEL}</span><br/>{/if}
+              {if $PRODUCTS_EAN}<strong>{#ean#}</strong> <span>{$PRODUCTS_EAN}</span>{/if}
+              {if $PRODUCTS_HAN}<br/><strong>{#han#}</strong> <span>{$PRODUCTS_HAN}</span>{/if}
+            </small>
+          </td>
+        </tr>
+      </table>
+      <h3 style="margin: 0 0 0 0; padding: 0 0 1.5mm 0;"><small>{$CATEGORY_NAME} ></small> {$PRODUCTS_NAME}</h3>
+      <table cellspacing="0" cellpadding="2" border="0" style="border: 0.25mm solid #ccc; background-color: #f9f9f9;">
+        {foreach name=inner item=price_data from=$PRODUCTS_PRICE_ARRAY}
+          {include file="./pdf_price_listing.html"}
+        {/foreach}
+        <tr>
+          <td style="text-align: left; color: #777777;" colspan="2">
+            <small>{$PRODUCTS_TAX_INFO} {$PRODUCTS_SHOW_SHIPPING}</small>
+          </td>
+        </tr>
+        {if $PRODUCTS_VPE_STATUS eq '1'}
+        <tr>
+          <td style="line-height: 10pt;" colspan="2">
+            <small>{$PRODUCTS_VPE}</small>
+          </td>
+        </tr>
+        <tr>
+          <td style="line-height: 10pt;" colspan="2">
+            <small>{#text_products_vpe#} {$PRODUCTS_VPE_VALUE|string_format:"%d"} {$PRODUCTS_VPE_NAME}{#text_products_vpe_value#}</small>
+          </td>
+        </tr>
+        {/if}
+
+        {if $GRADUATED_COUNT > 1}        
+        {* ------------------- STAFFELPREISE (Ihre Logik) ------------------- *}
+        <tr>
+          <td colspan="2"><small><strong>{#graduated_prices#}</strong></small><br>
+            <table cellspacing="0" cellpadding="2" border="0" style="background-color: #f9f9f9;">
+              <tr>
+                {foreach $GRADUATED_CONTENT as $content}
+                <td style="line-height: 10pt; text-align: center; border-top: 0.2mm solid #d9d9d9; border-bottom: 0.2mm solid #d9d9d9;"><small>{$content.FROM_QUANTITY} {$content.PLAIN_QUANTITY} {#unit#}</small><br><small>{#pieces#} <strong>{$content.PRICE}</strong></small>{if $content.VPE != ''}<br><small>{$content.VPE}</small>{/if}</td>
+                {if $content@iteration is div by $GRADUATED_BREAK}</tr><tr>{/if}
+                {/foreach}
+                {assign var="total_items" value=$GRADUATED_COUNT}
+                {assign var="remainder" value=$total_items % $GRADUATED_BREAK}
+                {if $remainder != 0}
+                {assign var="cells_to_add" value=$GRADUATED_BREAK - $remainder}
+                {section name=padding loop=$cells_to_add}
+                <td style="line-height: 10pt; text-align: center; border-top: 0.2mm solid #d9d9d9; border-bottom: 0.2mm solid #d9d9d9; background-color: #f9f9f9;">&nbsp;</td>
+                {/section}
+                {/if}
+              </tr>
+            </table>
+            <br>
+          </td>
+        </tr>
+        {/if}
+      </table>{if $OPTIONS != ''}
+      <div style="height: 1mm;">&nbsp;</div>
+      <table cellspacing="0" cellpadding="2" border="0" style="border: 0.25mm solid #ccc; background-color: #f9f9f9; margin-top: 5mm;">
+        <tr>
+          {foreach name=aussen item=module_data from=$OPTIONS}
+          <td><small><strong>{$module_data.NAME}</strong></small><br>
+            <table cellspacing="0" cellpadding="2" border="0">
+              <tr>
+                {foreach name=innen item=option_data from=$module_data.DATA}
+                <td style="vertical-align: middle; text-align: center; border: 0.25mm solid #ccc;"><small><strong>{$option_data.TEXT|trim}</strong>
+                    {if $option_data.FULL_PRICE != ''}<br>({$option_data.FULL_PRICE}){/if}
+                    {* {if $option_data.PRICE != ''}<br>({$option_data.PREFIX}{$option_data.PRICE}){/if} *}
+                    {if $option_data.IMAGE != ''}<br><img src="{$PRODUCTS_MINI_IMAGE_PATH}{$option_data.IMAGE}" alt="{$option_data.TEXT|trim}" border="0" style="width: 16mm; height: auto; margin: auto;">{/if}
+                  </small>
+                </td>
+                {/foreach}
+              </tr>
+            </table>
+          </td>
+          </tr>
+          <tr>
+          {/foreach}
+        </tr>
+      </table>
+      {/if}
+
+    </td>
+  </tr>
+</table>
+<div style="height: 2mm;">&nbsp;</div>
+{if $IS_ACTIV_MORE_IMAGES === 'y'}
+  {if $MORE_IMAGES}
+    {* 1. DEKLARIEREN DER VARIABLEN FÜR TCPDF (in mm) *}
+    {assign var="TOTAL_WIDTH" value=180}     {* Wichtig: Die verfügbare Breite im äußeren Container (ca. 106mm) *}
+    {assign var="FIXED_CELL_W" value=35}     
+    {assign var="total_images" value=$MORE_IMAGES|@count}
+    
+    {* NEU: Berechnung der maximalen Zellen pro Reihe *}
+    {assign var="IMAGES_IN_ROW" value=($FINAL_TABLE_WIDTH / $FIXED_CELL_W)|intval}
+    
+    {* Berechnung: Breite für die letzte Zelle einer VOLLEN Reihe (z.B. 3. Zelle: 106 - 2*35 = 36mm) *}
+    {assign var="W_ROW_ENDER" value=$FINAL_TABLE_WIDTH - (($IMAGES_IN_ROW - 1) * $FIXED_CELL_W)}
+
+    <table cellspacing="0" cellpadding="4" border="0" nobr="true" style="border: 0.25mm solid #ccc; background-color: #f9f9f9; margin-top: 5mm; width: {$FINAL_TABLE_WIDTH}mm;">
+      <tr>
+        <th colspan="{$IMAGES_IN_ROW}"><h3 style="margin: 0; padding: 0;">{$PRODUCTS_NAME} <small>{#more_images#}</small></h3></th>
+      </tr>
+      <tr>
+        {foreach item=more_images_data from=$MORE_IMAGES}
+          
+          {* --- ZUWEISUNG DER BREITE --- *}
+          {assign var="CURRENT_CELL_W" value=$FIXED_CELL_W}
+          
+          {* A) Ist dies die letzte Zelle einer VOLLEN Reihe (d.h. Zelle 3, 6, 9...)? *}
+          {if $more_images_data@iteration is div by $IMAGES_IN_ROW}
+            {assign var="CURRENT_CELL_W" value=$W_ROW_ENDER}
+            
+          {* B) ODER: Ist dies die ABSOLUTE letzte Zelle des Arrays UND ist die Reihe UNVOLLSTÄNDIG? *}
+          {elseif $more_images_data@last and not ($more_images_data@iteration is div by $IMAGES_IN_ROW)}
+            
+            {* Anzahl der Zellen in der unvollständigen Reihe (z.B. 1 oder 2) *}
+            {assign var="cells_in_current_row" value=$more_images_data@iteration % $IMAGES_IN_ROW}
+            
+            {* Berechnung: Gesamtbreite - (Anzahl der VORHERIGEN fixen Zellen * fixe Breite) *}
+            {assign var="W_LAST_INCOMPLETE_ROW" value=$TOTAL_WIDTH - (($cells_in_current_row - 1) * $FIXED_CELL_W)}
+            {assign var="CURRENT_CELL_W" value=$W_LAST_INCOMPLETE_ROW}
+            
+          {/if}
+          
+          <td style="width: {$CURRENT_CELL_W}mm;">
+            <img src="{$PRODUCTS_MIDI_IMAGE_PATH}{$more_images_data.IMAGE_NAME}" alt="{$PRODUCTS_NAME|onlytext}" border="0" style="height: 30mm; width: auto;">
+          </td>
+          
+          {* REIHENUMBRUCHS-LOGIK: Nur nach der letzten Zelle einer vollen Reihe (A), wenn es nicht die letzte Zelle im Array ist. *}
+          {if $more_images_data@iteration is div by $IMAGES_IN_ROW and not $more_images_data@last}
+            </tr><tr>
+          {/if}
+          
+        {/foreach}
+      </tr>
+    </table>
+    <div style="height: 2mm;">&nbsp;</div>
+  {/if}
+{/if}
+
+{if $WHICH_PRODUCTS_DESCRIPTION === 'long'}
+  <table cellspacing="0" cellpadding="2" border="0" nobr="true" style="border: 0.25mm solid #ccc; background-color: #f9f9f9; margin-top: 5mm;">
+    <tr>
+      <th><h3 style="margin: 0; padding: 0;">{$PRODUCTS_NAME} <small>{#products_description#}</small></h3></th>
+    </tr>
+    <tr>
+      <td>
+        {$PRODUCTS_DESCRIPTION}
+      </td>
+    </tr>
+  </table>
+{else if $WHICH_PRODUCTS_DESCRIPTION === 'short'}
+  <table cellspacing="0" cellpadding="2" border="0" nobr="true" style="border: 0.25mm solid #ccc; background-color: #f9f9f9; margin-top: 5mm;">
+    <tr>
+      <th><h3 style="margin: 0; padding: 0;">{$PRODUCTS_NAME} <small>{#products_description#}</small></h3></th>
+    </tr>
+    <tr>
+      <td>
+        {$PRODUCTS_SHORT_DESCRIPTION}
+      </td>
+    </tr>
+  </table>
+{* else if $WHICH_PRODUCTS_DESCRIPTION === 'none' *}
+{/if}

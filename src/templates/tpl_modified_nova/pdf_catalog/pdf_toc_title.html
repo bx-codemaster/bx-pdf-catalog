@@ -1,0 +1,13 @@
+
+{config_load file="$language/pdf_catalog_$language.conf" section="product_info"}
+<h1>{$CATALOG_TITLE}</h1>
+<p>{$CATALOG_SUBJECT}</p>
+
+<div style="text-align: center; margin-bottom: 5mm;">
+  <h2>{#toc_title#}</h2>
+  {if $categories_name}<h2>{$categories_name}</h2>{/if}
+  {if $categories_image}{$categories_image}{/if}
+  {if $categories_heading_title}{$categories_heading_title}{/if}
+  {if $categories_description}{$categories_description}{/if}
+    <br><br>
+</div>

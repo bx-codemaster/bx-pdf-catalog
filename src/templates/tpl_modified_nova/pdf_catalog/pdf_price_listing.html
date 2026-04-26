@@ -1,0 +1,64 @@
+{if $price_data.PRODUCTS_PRICE_FLAG == 'Special' || $price_data.PRODUCTS_PRICE_FLAG == 'SpecialDiscount'}
+  {* START Produkt Sonderpreis Langform mit Ausgabe Alter Preis, Neuer Preis, Sie sparen *}
+  <tr>
+    <td colspan="2">
+      <table cellspacing="0" cellpadding="0" border="0">
+        <tr style="height: 5mm;">
+          <td style="width: 12mm; 
+          background-color: #CC0000; 
+          color: #ffffff; 
+          text-align: center; 
+          line-height: 2.0;"><strong>-{$price_data.PRODUCTS_PRICE_SAVE_PERCENT}%</strong></td>
+          <td style="width: 15mm; text-align: center;"><small>{$smarty.const.ONLY}</small>&nbsp;&nbsp;</td>
+          <td style="width: 20mm; text-align: center; font-size: 12pt;"><strong>{$price_data.PRODUCTS_PRICE_SPECIAL_PRICE}</strong></td>
+          <td style="width: 30mm; text-align: center; color: #a3a3a3;"><small>{$smarty.const.INSTEAD}</small>&nbsp;&nbsp;&nbsp;</td>
+          <td style="width: 15mm; text-align: center; color: #a3a3a3;"><strong><del>{$price_data.PRODUCTS_PRICE_OLD_PRICE}</del></strong></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  {* ENDE Produkt Sonderpreis Langform mit Ausgabe Alter Preis, Neuer Preis, Sie sparen *}
+{elseif $price_data.PRODUCTS_PRICE_FLAG == 'SpecialGraduated'}
+  {if $price_data.PRODUCTS_PRICE_UVP != ''} 
+    {* START Produkt UVP Preis mit Ausgabe Ihr Preis, UVP *}
+      <tr>
+        <td style="text-align: left;">
+          <small style="color: #000000;">{$smarty.const.YOUR_PRICE}</small>
+        </td>
+        <td style="text-align: left;">
+          <small style="color: #c0c0c0;">{$smarty.const.MSRP}</small>
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: left; color: #000000;">
+          <strong>{$price_data.PRODUCTS_PRICE_SPECIAL_PRICE}</strong>
+        </td>
+        <td>
+          <span style="color: #c0c0c0; text-decoration: line-through;">{$price_data.PRODUCTS_PRICE_OLD_PRICE}</span>
+        </td>
+      </tr>
+    {* ENDE Produkt UVP Preis mit Ausgabe Ihr Preis, UVP *}
+  {else}
+    {* START Produkt Staffelpreis mit Ausgabe ab Preis, Stückpreis *}
+    <span class="graduated_price">
+      <span class="small_price">{$smarty.const.FROM}</span> {$price_data.PRODUCTS_PRICE_OLD_PRICE}
+    </span>
+    <span class="item_price"><span class="small_price">{$smarty.const.UNIT_PRICE}</span> {$price_data.PRODUCTS_PRICE_SPECIAL_PRICE}</span>
+    {* ENDE Produkt Staffelpreis mit Ausgabe ab Preis, Stückpreis *}
+  {/if}
+{elseif $price_data.PRODUCTS_PRICE_FLAG == 'NotAllowed'}
+  <tr>
+    <td colspan="2">
+      {$price_data.PRODUCTS_PRICE_NOT_ALLOWED}
+    </td>
+  </tr>
+{else}
+  {* START Produkt Standardpreis mit Ausgabe ab Preis *}
+  <tr>
+    <td colspan="2">
+      {if $price_data.PRODUCTS_PRICE_FROM != ''}{$price_data.PRODUCTS_PRICE_FROM}{/if}
+      {$price_data.PRODUCTS_PRICE_STANDARD_PRICE}
+    </td>
+  </tr>
+  {* ENDE Produkt Standardpreis mit Ausgabe ab Preis *}
+{/if}

@@ -49,7 +49,7 @@
     "product_footer_mode": "standard",
     "ending_header_mode": "custom",
     "ending_footer_mode": "none",
-    "pdf_header_logo": "C:\/xampp\/htdocs\/modified2\/admin\/images\/pdf_catalog\/pdf_header_logo.png",
+    "pdf_header_logo": "",
     "pdf_toc_include_products": "y",
     "header_mode_default": "standard",
     "product_more_images": "y",

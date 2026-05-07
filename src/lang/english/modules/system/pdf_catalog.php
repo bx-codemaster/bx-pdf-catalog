@@ -45,17 +45,36 @@
    ---------------------------------------------------------------------------------------*/
 
 define('MODULE_SYSTEM_PDF_CATALOG_TITLE', 'BX PDF Catalog');
-define('MODULE_SYSTEM_PDF_CATALOG_DESCRIPTION', '<h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">'.xtc_image(DIR_WS_ICONS.'heading/bx_pdf_catalog.png', 'BX PDF Catalog', '', '', 'style="max-height: 32px;"').' BX PDF Catalog</h3><p><strong>Generates PDF product catalogues with TCPDF.</strong></p>
-<p>Configuration and catalog generation are available in the admin menu under<br><b>Tools → BX PDF Catalog</b>.</p>
-  <div style="background-color:#fff3cd; border:1px solid #ffc107; border-radius:4px; padding:12px; margin:10px 0;">
-    <strong style="color:#856404;">⚠️ Complete Uninstallation (Deep Uninstall)</strong><br>
-    <span style="color:#856404; font-size:12px;">The button below will permanently delete <u>all</u> module files:<br>
-    • Admin files, language files, templates<br>
-    • Generated PDFs, TCPDF library, PDF.js viewer<br>
-    A backup of the generated files will be automatically created at <code>backups/pdf_catalog_[date]/</code>.</span>
-  </div>
-  <p><a class="button btnbox but_red" style="width: auto; text-align:center;" onclick="return confirmLink(\'Permanently delete all module files?\', \'\' ,this);" href="'.xtc_href_link(FILENAME_MODULE_EXPORT, 'set=system&module=pdf_catalog&action=custom').'">🗑️ Complete Uninstallation (Deep Uninstall)</a></p>');
 
+$description = '
+<details class="bxac-card">
+  <summary class="bxac-summary" style="list-style: none;">
+    <span class="bxac-arrow">▸</span>
+    <span class="bxac-title">' . xtc_image(DIR_WS_ICONS.'heading/bx_pdf_catalog.png', 'BX PDF Catalog', '', '', 'style="max-height: 32px; vertical-align: middle; margin-right: 8px;"') . 'BX PDF Catalog</span>
+  </summary>
+  <div class="bxac-body">
+    <h3 style="margin-top: 0;">Generates PDF product catalogues with TCPDF</h3>
+    <p>Configuration and catalog generation are available in the admin menu under<br><b>Tools → BX PDF Catalog</b>.</p>
+    <div style="background-color:#fff3cd; border:1px solid #ffc107; border-radius:4px; padding:12px; margin:10px 0;">
+      <h4>⚠️ Complete Uninstallation (Deep Uninstall)</h4>
+      <p style="color:#856404; font-size:12px;"><u>All</u> module files will be permanently deleted:</p>
+      <ul style="color:#856404; font-size:12px;">
+        <li>💣 Admin files</li>
+        <li>💣 Language files</li>
+        <li>💣 Templates</li>
+        <li>💣 Generated PDFs</li>
+        <li>💣 TCPDF library</li>
+        <li>💣 PDF.js Viewer</li>
+      </ul>
+      <p style="color:#856404; font-size:12px;">A backup of the generated files will be automatically created under <code>backups/pdf_catalog_[Date]/</code>.</p>
+    </div>';
+
+if(!defined('MODULE_SYSTEM_PDF_CATALOG_STATUS') || MODULE_SYSTEM_PDF_CATALOG_STATUS == 'False') {
+  $description .= '<p><a class="button btnbox but_red" style="width: auto; text-align:center;" onclick="return confirmLink(\'Permanently delete all module files?\', \'\' ,this);" href="'.xtc_href_link(FILENAME_MODULE_EXPORT, 'set=system&module=pdf_catalog&action=custom').'">🗑️ Complete Uninstallation (Deep Uninstall)</a></p>';
+}
+$description .= '</div></details>';
+
+define('MODULE_SYSTEM_PDF_CATALOG_DESCRIPTION', $description);
 define('MODULE_SYSTEM_PDF_CATALOG_STATUS_TITLE', 'Enable module');
 define('MODULE_SYSTEM_PDF_CATALOG_STATUS_DESC', 'Do you want to enable the module?');
 

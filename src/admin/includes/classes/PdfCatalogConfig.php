@@ -13,8 +13,8 @@ use Exception;
 
 class PdfCatalogConfig {
     private static ?PdfCatalogConfig $instance = null; // Singleton-Pattern
-    protected $configFile;
-    protected $data = [];
+    protected string $configFile;
+    protected array $data = [];
 
     public function __construct() {
         $this->configFile = DIR_FS_ADMIN.'config/pdf_catalog.json';
@@ -145,9 +145,8 @@ class PdfCatalogConfig {
                     $allowedImageTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
                     $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
                     
-                    $finfo = finfo_open(FILEINFO_MIME_TYPE);
-                    $mimeType = finfo_file($finfo, $file['tmp_name']);
-                    finfo_close($finfo);
+                    $finfo = new \finfo(FILEINFO_MIME_TYPE);
+                    $mimeType = $finfo->file($file['tmp_name']);
                     
                     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
                     
@@ -279,14 +278,14 @@ class PdfCatalogConfig {
     /**
      * Einzelnen Wert holen.
      */
-    public function get($key, $default = null) {
+    public function get(string $key, mixed $default = null): mixed {
         return array_key_exists($key, $this->data) ? $this->data[$key] : $default;
     }
 
     /**
      * Einzelnen Wert setzen.
      */
-    public function set($key, $value) {
+    public function set(string $key, mixed $value): void {
         $this->data[$key] = $value;
     }
 
